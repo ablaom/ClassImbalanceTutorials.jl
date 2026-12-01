@@ -211,25 +211,25 @@ Pkg.status()
 ````
 Status `~/work/ClassImbalanceTutorials.jl/ClassImbalanceTutorials.jl/docs/src/notebooks/thyroid/Project.toml`
   [1520ce14] AbstractTrees v0.4.5
-⌅ [336ed68f] CSV v0.10.17
-  [a93c6f00] DataFrames v1.8.2
-  [f6006082] EvoTrees v0.19.0
+⌃ [336ed68f] CSV v0.10.17
+  [a93c6f00] DataFrames v1.8.3
+⌅ [f6006082] EvoTrees v0.19.0
   [c709b415] Imbalance v0.2.1
   [add582a8] MLJ v0.23.3
   [c6f25543] MLJDecisionTreeInterface v0.5.0
-  [094fc8d1] MLJFlux v0.6.8
+  [094fc8d1] MLJFlux v0.6.9
   [61c7150f] MLJLIBSVMInterface v0.2.2
   [6ee0df7b] MLJLinearModels v0.10.4
   [eff96d63] Measurements v2.14.1
   [636a865e] NearestNeighborModels v0.2.3
   [262411bb] OutlierDetection v0.4.2
   [51249a0a] OutlierDetectionNeighbors v0.1.5
-  [91a5bcdd] Plots v1.41.7
+  [91a5bcdd] Plots v1.41.10
   [860ef19b] StableRNGs v1.1.0
-  [a19d573c] StatisticalMeasures v0.3.7
-  [2913bbd2] StatsBase v0.34.13
+  [a19d573c] StatisticalMeasures v0.3.8
+  [2913bbd2] StatsBase v0.34.14
   [f43a241f] Downloads v1.7.0
-Info Packages marked with ⌅ have new versions available but compatibility constraints restrict them from upgrading. To see why use `status --outdated`
+Info Packages marked with ⌃ and ⌅ have new versions available. Those with ⌃ may be upgradable, but those with ⌅ are restricted by compatibility constraints from upgrading. To see why use `status --outdated`
 
 ````
 
@@ -288,7 +288,7 @@ rand()
 ````
 
 ````
-0.12788076230079382
+0.23236705755120446
 ````
 
 ## 2. Models and machines
@@ -581,7 +581,7 @@ path = Downloads.download(url)
 ````
 
 ````
-"/tmp/jl_Pd0SJM/allhypo.data"
+"/tmp/jl_S1ruBW/allhypo.data"
 ````
 
 Entering these lines of code downloads the dataset to a temporary location on your
@@ -1305,7 +1305,7 @@ PerformanceEvaluation object with these fields:
   per_fold, per_observation,
   fitted_params_per_fold, report_per_fold,
   train_test_rows, resampling, repeats
-Tag: ProbabilisticPipeline-436
+Tag: ProbabilisticPipeline-662
 Extract:
 ┌────────────────────────────┬───────────┬─────────────┬─────────┐
 │ measure                    │ operation │ measurement │ 1.96*SE │
@@ -1362,7 +1362,7 @@ PerformanceEvaluation object with these fields:
   per_fold, per_observation,
   fitted_params_per_fold, report_per_fold,
   train_test_rows, resampling, repeats
-Tag: ProbabilisticPipeline-590
+Tag: ProbabilisticPipeline-404
 Extract:
 ┌───┬────────────────────────────┬──────────────┬─────────────┬─────────┐
 │   │ measure                    │ operation    │ measurement │ 1.96*SE │
@@ -1377,7 +1377,7 @@ Extract:
 ┌───┬───────────────────────────────────────────────────────────────────────────
 │   │ per_fold                                                                 ⋯
 ├───┼───────────────────────────────────────────────────────────────────────────
-│ A │ [0.913, 0.957, 0.956, 0.824, 0.858, 0.875, 0.913, 0.937, 0.917, 0.75, 0. ⋯
+│ A │ [0.913, 0.957, 0.956, 0.824, 0.857, 0.875, 0.913, 0.937, 0.917, 0.75, 0. ⋯
 │ B │ [0.912, 0.985, 0.996, 0.961, 0.887, 0.988, 0.982, 0.98, 0.993, 0.936, 0. ⋯
 │ C │ [0.993, 0.955, 0.974, 0.904, 0.97, 0.953, 0.951, 0.975, 0.977, 0.925, 0. ⋯
 │ D │ [0.987, 0.99, 0.99, 0.977, 0.984, 0.99, 0.987, 0.99, 0.997, 0.977, 0.987 ⋯
@@ -2026,22 +2026,22 @@ sort!(performance_summary, :PrecisionAtFixedRecall, rev=true)
 ````
 
 ````
-129.465591 seconds (259.56 M allocations: 31.857 GiB, 12.51% gc time)
+ 76.257674 seconds (243.28 M allocations: 30.641 GiB, 14.16% gc time)
 11×5 DataFrame
  Row │ tag                      PrecisionAtFixedRecall  AveragePrecision      BalancedAccuracy      Accuracy
      │ String                   Measurement{Float64}    Measurement{Float64}  Measurement{Float64}  Measurement{Float64}
 ─────┼───────────────────────────────────────────────────────────────────────────────────────────────────────────────────
    1 │ decision tree                       0.91±0.11          0.99939±0.0008         0.9833±0.0079       0.9948±0.0016
-   2 │ SVM                                 0.904±0.037        0.965±0.024            0.945±0.017         0.9896±0.0028
+   2 │ SVM                                 0.904±0.037        0.965±0.024            0.945±0.014         0.9896±0.0025
    3 │ decision tree, tuned                0.86±0.15          0.9981±0.0012          0.9863±0.0087       0.9961±0.0019
    4 │ gradient booster, tuned             0.854±0.082        0.973±0.013            0.956±0.013         0.9882±0.0028
    5 │ gradient booster                    0.842±0.076        0.969±0.013            0.955±0.015         0.9884±0.0025
    6 │ linear (logistic)                   0.81±0.13          0.97±0.014             0.941±0.015         0.9889±0.0022
    7 │ KNN                                 0.807±0.061        0.968±0.016            0.833±0.029         0.9749±0.0043
-   8 │ SVM, balanced                       0.776±0.09         0.961±0.016            0.9659±0.0094       0.9841±0.003
+   8 │ SVM, balanced                       0.776±0.09         0.961±0.016            0.9662±0.0095       0.9846±0.0029
    9 │ KNN, balanced                       0.67±0.1           0.965±0.011            0.968±0.0092        0.9726±0.003
   10 │ neural network                      0.52±0.13          0.931±0.02             0.91±0.02           0.981±0.0032
-  11 │ dummy                               0.0±0.0            0.0±0.0                0.5±5.5e-17         0.92857±0.00055
+  11 │ dummy                               0.0±0.0            0.0±0.0                0.5±8.6e-17         0.92857±0.00055
 
 ````
 
@@ -2174,11 +2174,11 @@ thresholds[[1,2,3,end-2,end-1,end]]
 ````
 6-element Vector{Float64}:
  0.9999999
- 0.9999998638338637
- 0.9999997143934349
- 2.411777169086804e-6
- 2.0278551412511447e-6
- 1.9589368164263377e-6
+ 0.9999998697645038
+ 0.9999987829164123
+ 1.5016820857916002e-6
+ 1.2528301163161615e-6
+ 1.2083716609545547e-6
 ````
 
 There is one less threshold than recall or precision, and the recalls and precisions are
@@ -2210,7 +2210,7 @@ threshold = thresholds[i - 1]
 ````
 
 ````
-0.40579923758201664
+0.42782767973878477
 ````
 
 To transform our probabilistic predictor into point predictor, we use another MLJ
